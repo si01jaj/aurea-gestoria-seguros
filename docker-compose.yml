@@ -1,7 +1,7 @@
 services:
-  aurea-web:
+  nexo-web:
     build: .
-    container_name: aurea-seguros-web
+    container_name: nexo-seguros-web
     restart: unless-stopped
     ports:
       - "3000:3000"

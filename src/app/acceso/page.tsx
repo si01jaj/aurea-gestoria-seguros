@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, User, Briefcase, Loader2, ArrowRight, Sparkles } from "lucide-react";
+import { User, Briefcase, Loader2, ArrowRight, Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function AccesoPage() {
   const router = useRouter();
@@ -106,7 +107,7 @@ export default function AccesoPage() {
             <button
               type="button"
               disabled={loading}
-              onClick={() => doLogin("admin@aureaseguros.es", "Admin2026!")}
+              onClick={() => doLogin("admin@nexoseguros.es", "Admin2026!")}
               className="flex items-center justify-center gap-2 rounded-2xl bg-[#0071E3] text-white hover:bg-[#0077ED] py-3 px-4 text-[13px] font-semibold transition-colors"
             >
               <Briefcase className="w-4 h-4" />
@@ -118,11 +119,11 @@ export default function AccesoPage() {
         {/* Tarjeta Apple ID Login / Registro */}
         <div className="apple-card bg-white p-7 sm:p-10">
           <div className="text-center mb-6">
-            <span className="w-12 h-12 rounded-full bg-[#1D1D1F] text-white inline-flex items-center justify-center mb-3">
-              <ShieldCheck className="w-6 h-6" />
-            </span>
+            <div className="flex justify-center mb-3">
+              <BrandLogo size="lg" />
+            </div>
             <h1 className="text-[26px] font-semibold tracking-tight text-[#1D1D1F]">
-              {mode === "login" ? "Inicia sesión en Áurea" : "Crea tu cuenta de cliente"}
+              {mode === "login" ? "Inicia sesión en Nexo Seguros" : "Crea tu cuenta de cliente"}
             </h1>
             <p className="text-[14px] text-[#6E6E73] mt-1">
               Accede a tus pólizas, certificados y siniestros en tiempo real.

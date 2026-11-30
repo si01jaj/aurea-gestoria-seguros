@@ -11,9 +11,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Áurea Seguros | Correduría y Gestoría de Seguros Independiente",
+  title: "Nexo Seguros | Correduría y Gestoría Digital Independiente",
   description:
     "Compara más de 25 aseguradoras en España con asesoramiento independiente, gestión integral de siniestros, trámites DGT y área privada unificada.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({

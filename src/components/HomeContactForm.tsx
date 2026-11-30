@@ -61,7 +61,7 @@ export function HomeContactForm() {
           Solicitud guardada en nuestra base de datos
         </h3>
         <p className="text-[15px] text-[#6E6E73] max-w-md mx-auto mb-6">
-          Un corredor especialista de Áurea revisará tu caso y te responderá por{" "}
+          Un corredor especialista de Nexo Seguros revisará tu caso y te responderá por{" "}
           <span className="font-medium text-[#1D1D1F]">{preferredContact.toLowerCase()}</span> en
           menos de 2 horas laborables. También puedes ver esta consulta en el Panel Gestor.
         </p>

@@ -2,10 +2,10 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma } from "./prisma";
 
-const COOKIE_NAME = "aurea_session";
+const COOKIE_NAME = "nexo_session";
 
 function getSecret(): string {
-  return process.env.AUTH_SECRET || "aurea-demo-secret-key-change-in-production-2026";
+  return process.env.AUTH_SECRET || "nexo-demo-secret-key-change-in-production-2026";
 }
 
 export function hashPassword(password: string): string {

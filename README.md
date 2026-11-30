@@ -1,4 +1,4 @@
-# Áurea Seguros — Prototipo Web de Correduría y Gestoría de Seguros (Estética Apple)
+# Nexo Seguros — Prototipo Web de Correduría y Gestoría Digital (Estética Apple Pro Titanium)
 
 Prototipo funcional full-stack pensado para **presentar a clientes** en España y listo para desplegarse en un **VPS de Hostinger** con persistencia real en base de datos.
 
@@ -32,7 +32,7 @@ La arquitectura funcional y comercial del prototipo sintetiza lo mejor de **3 re
 
 - **Cliente Demo:** `carlos.mendoza@ejemplo.es` / `Demo2026!`
   - Incluye 4 pólizas activas (Allianz Auto, Mapfre Hogar, Sanitas Salud, AXA RC Pyme), 2 siniestros (`SIN-2026-104` y `SIN-2026-089`) y trámites de gestoría.
-- **Gestor / Corredor Demo (CRM):** `admin@aureaseguros.es` / `Admin2026!`
+- **Gestor / Corredor Demo (CRM):** `admin@nexoseguros.es` / `Admin2026!`
   - Acceso completo a `/panel-gestor` para gestionar presupuestos, emitir nuevas pólizas en cartera, actualizar expedientes de siniestros y revisar leads.
 
 ---
@@ -55,10 +55,10 @@ Abrir [http://localhost:3000](http://localhost:3000).
    ```bash
    curl -fsSL https://get.docker.com | sh
    ```
-2. Sube el proyecto al VPS (por `git clone` o SFTP) en `/opt/aurea-seguros`.
+2. Sube el proyecto al VPS (por `git clone` o SFTP) en `/opt/nexo-seguros`.
 3. Configura una clave segura en `.env` (o variable de entorno `AUTH_SECRET`) y arranca el contenedor:
    ```bash
-   cd /opt/aurea-seguros
+   cd /opt/nexo-seguros
    AUTH_SECRET="tu_clave_larga_aleatoria_segura" docker compose up -d --build
    ```
    - El archivo `docker-entrypoint.sh` crea automáticamente la base de datos SQLite en `./data/prod.db` y carga los datos demo si está vacía.

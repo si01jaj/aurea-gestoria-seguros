@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { StaggerGrid, StaggerItem, Reveal } from "@/components/AppleMotion";
 import {
   CarFront,
   FileSearch,
@@ -94,52 +95,55 @@ export default function GestoriaPage() {
   return (
     <div className="min-h-screen bg-[#F5F5F7]/60 py-14 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto space-y-12">
-        <div className="max-w-3xl">
-          <p className="text-[13px] font-semibold uppercase tracking-wider text-[#0071E3] mb-2">
-            Gestoría Administrativa & Aseguradora
-          </p>
-          <h1 className="apple-headline text-[36px] sm:text-[50px] font-semibold text-[#1D1D1F]">
-            Tus trámites resueltos sin desplazamientos.
-          </h1>
-          <p className="text-[17px] text-[#6E6E73] mt-3">
-            Integramos la agilidad de una gestoría administrativa con la independencia técnica de
-            una correduría regulada en España.
-          </p>
-        </div>
+        <Reveal>
+          <div className="max-w-3xl">
+            <p className="text-[13px] font-semibold uppercase tracking-wider text-[#0071E3] mb-2">
+              Gestoría Administrativa & Aseguradora · Nexo Seguros
+            </p>
+            <h1 className="apple-headline apple-titanium-text text-[36px] sm:text-[50px] font-semibold">
+              Tus trámites resueltos sin desplazamientos.
+            </h1>
+            <p className="text-[17px] text-[#6E6E73] mt-3">
+              Integramos la agilidad de una gestoría administrativa con la independencia técnica de
+              una correduría regulada en España.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Bento de servicios */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {SERVICES.map((srv) => {
             const Icon = srv.icon;
             const active = serviceType === srv.id;
             return (
-              <button
-                key={srv.id}
-                type="button"
-                onClick={() => {
-                  setServiceType(srv.id);
-                  setReference(null);
-                }}
-                className={`text-left apple-card p-7 transition-all ${
-                  active
-                    ? "bg-white ring-2 ring-[#0071E3] shadow-lg"
-                    : "bg-white/85 hover:bg-white"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="w-11 h-11 rounded-2xl bg-[#F5F5F7] text-[#0071E3] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[11px] font-semibold text-[#1D1D1F]">
-                    {srv.time}
-                  </span>
-                </div>
-                <h3 className="text-[18px] font-semibold text-[#1D1D1F] mb-2">{srv.title}</h3>
-                <p className="text-[14px] text-[#6E6E73] leading-relaxed">{srv.desc}</p>
-              </button>
+              <StaggerItem key={srv.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setServiceType(srv.id);
+                    setReference(null);
+                  }}
+                  className={`w-full h-full text-left apple-card apple-card-hover p-7 transition-all ${
+                    active
+                      ? "bg-white ring-2 ring-[#0071E3] shadow-lg"
+                      : "bg-white/85 hover:bg-white"
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-11 h-11 rounded-2xl bg-[#F5F5F7] text-[#0071E3] flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[11px] font-semibold text-[#1D1D1F]">
+                      {srv.time}
+                    </span>
+                  </div>
+                  <h3 className="text-[18px] font-semibold text-[#1D1D1F] mb-2">{srv.title}</h3>
+                  <p className="text-[14px] text-[#6E6E73] leading-relaxed">{srv.desc}</p>
+                </button>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
 
         {/* Formulario de solicitud */}
         {reference ? (

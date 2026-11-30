@@ -14,7 +14,7 @@ const LEGAL_CONTENT: Record<
     title: "Aviso Legal e Información Regulada (DGSFP)",
     subtitle: "Cumplimiento Real Decreto-ley 3/2020 de Distribución de Seguros",
     body: [
-      "Denominación de demostración: Áurea Correduría y Gestoría de Seguros, S.L. (prototipo comercial para presentación a clientes).",
+      "Denominación de demostración: Nexo Correduría y Gestoría Digital, S.L. (prototipo comercial para presentación a clientes).",
       "Inscripción administrativa (demo): Registro Especial de Mediadores de Seguros de la Dirección General de Seguros y Fondos de Pensiones (DGSFP) con clave ficticia J-4829.",
       "Análisis objetivo (Art. 155 RDL 3/2020): Esta correduría opera de forma independiente y no mantiene vínculo de exclusividad con ninguna entidad aseguradora, emitiendo recomendaciones basadas en un análisis objetivo y profesional de pólizas de más de 25 compañías en España.",
       "Seguro de Responsabilidad Civil Profesional y Capacidad Financiera suscritos conforme a la normativa vigente de mediación en España.",
@@ -24,17 +24,17 @@ const LEGAL_CONTENT: Record<
     title: "Política de Privacidad (RGPD y LOPDGDD)",
     subtitle: "Tratamiento transparente de datos personales",
     body: [
-      "Responsable del tratamiento: Áurea Correduría y Gestoría de Seguros, S.L. — Contacto Delegado de Protección de Datos: privacidad@aureaseguros.es.",
+      "Responsable del tratamiento: Nexo Correduría y Gestoría Digital, S.L. — Contacto Delegado de Protección de Datos: privacidad@nexoseguros.es.",
       "Finalidad: Gestión de solicitudes de tarificación multicompañía, emisión y administración de pólizas, tramitación de siniestros y gestión administrativa ante la DGT o aseguradoras.",
       "Legitimación: Ejecución de medidas precontractuales solicitadas por el interesado (Art. 6.1.b RGPD), cumplimiento de obligaciones legales (RDL 3/2020) y consentimiento expreso cuando proceda.",
-      "Derechos: Puede ejercer acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a privacidad@aureaseguros.es.",
+      "Derechos: Puede ejercer acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a privacidad@nexoseguros.es.",
     ],
   },
   cookies: {
     title: "Política de Cookies",
     subtitle: "Uso estricto de cookies técnicas de sesión",
     body: [
-      "Este prototipo utiliza únicamente una cookie técnica de sesión HttpOnly firmada (aurea_session) estrictamente necesaria para mantener la autenticación segura en el Área de Cliente y Panel del Gestor.",
+      "Este prototipo utiliza únicamente una cookie técnica de sesión HttpOnly firmada (nexo_session) estrictamente necesaria para mantener la autenticación segura en el Área de Cliente y Panel del Gestor.",
       "No se cargan rastreadores publicitarios de terceros ni perfiles comportamentales sin consentimiento previo conforme a las directrices de la AEPD.",
     ],
   },
@@ -42,7 +42,7 @@ const LEGAL_CONTENT: Record<
     title: "Departamento de Atención al Cliente (DAC)",
     subtitle: "Orden ECO/734/2004 sobre defensa del cliente de servicios financieros",
     body: [
-      "Para cualquier queja o reclamación relacionada con nuestros servicios de mediación o gestoría, puede dirigirse al Departamento de Atención al Cliente en: atencioncliente@aureaseguros.es.",
+      "Para cualquier queja o reclamación relacionada con nuestros servicios de mediación o gestoría, puede dirigirse al Departamento de Atención al Cliente en: atencioncliente@nexoseguros.es.",
       "Plazo máximo de resolución: 1 mes desde la presentación de la reclamación (o 15 días hábiles según normativa aplicable). En caso de disconformidad, el cliente podrá acudir al Servicio de Reclamaciones de la DGSFP (Paseo de la Castellana 44, Madrid).",
     ],
   },
@@ -51,7 +51,7 @@ const LEGAL_CONTENT: Record<
     subtitle: "Artículo 199 del Real Decreto-ley 3/2020 y Ley 2/2023",
     body: [
       "Canal interno habilitado para empleados, colaboradores y terceros con el fin de comunicar de forma confidencial o anónima cualquier posible incumplimiento normativo o de buenas prácticas en materia de distribución de seguros.",
-      "Acceso de canal (demo): canaletico@aureaseguros.es · Garantía estricta de confidencialidad y prohibición de represalias.",
+      "Acceso de canal (demo): canaletico@nexoseguros.es · Garantía estricta de confidencialidad y prohibición de represalias.",
     ],
   },
 };
@@ -68,7 +68,7 @@ export function Footer() {
             <span>Transparencia e Independencia · Correduría Regulada (Entorno Demo)</span>
           </div>
           <p className="max-w-4xl">
-            Áurea Correduría y Gestoría de Seguros, S.L. (Clave DGSFP demo{" "}
+            Nexo Correduría y Gestoría Digital, S.L. (Clave DGSFP demo{" "}
             <strong className="text-[#1D1D1F] font-medium">J-4829</strong>). Mediación
             independiente basada en un{" "}
             <strong className="text-[#1D1D1F] font-medium">análisis objetivo</strong> conforme al
@@ -200,7 +200,7 @@ export function Footer() {
 
         <div className="pt-6 border-t border-black/[0.07] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px]">
           <p>
-            © {new Date().getFullYear()} Áurea Seguros · Prototipo de presentación para correduría y
+            © {new Date().getFullYear()} Nexo Seguros · Prototipo de presentación para correduría y
             gestoría en España.
           </p>
           <div className="flex items-center gap-4 text-[#1D1D1F]">

@@ -161,7 +161,7 @@ export default function PanelGestorPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         status,
-        note: claimNote[id] || `Actualización desde CRM Áurea a ${status}.`,
+        note: claimNote[id] || `Actualización desde CRM Nexo a ${status}.`,
       }),
     });
     if (res.ok) {

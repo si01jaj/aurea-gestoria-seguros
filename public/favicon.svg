@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="18" fill="#1D1D1F"/>
-  <path d="M32 14L46 20V31C46 40.5 40 48.2 32 51C24 48.2 18 40.5 18 31V20L32 14Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M26 32.5L30.2 36.5L38.5 27.5" stroke="#0071E3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="nexoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C2C2E"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="nexoArc" x1="16" y1="18" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64D2FF"/>
+      <stop offset="100%" stop-color="#0071E3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#nexoBg)"/>
+  <path d="M19 44V22C19 20.3431 20.3431 19 22 19C23.02 19 23.97 19.518 24.524 20.375L39.476 43.625C40.03 44.482 40.98 45 42 45C43.6569 45 45 43.6569 45 42V20" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="19" cy="44" r="3.5" fill="url(#nexoArc)"/>
+  <circle cx="45" cy="20" r="3.5" fill="url(#nexoArc)"/>
 </svg>

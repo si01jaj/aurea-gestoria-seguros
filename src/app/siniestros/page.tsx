@@ -145,7 +145,7 @@ function SiniestrosContent() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-wider text-[#0071E3] mb-2">
-              Centro de Siniestros Áurea
+              Centro de Siniestros Nexo
             </p>
             <h1 className="apple-headline text-[34px] sm:text-[46px] font-semibold text-[#1D1D1F]">
               Defensa directa de tus partes.

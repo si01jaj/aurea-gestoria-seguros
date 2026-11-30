@@ -6,12 +6,13 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Menu,
   X,
-  ShieldCheck,
   UserCheck,
   Briefcase,
   LogOut,
   ArrowRight,
 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { ScrollProgressBar } from "@/components/AppleMotion";
 
 interface NavUser {
   id: string;
@@ -62,18 +63,13 @@ export function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 h-16 bg-white/80 backdrop-blur-xl border-b border-black/[0.06]">
-      <div className="max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+    <header className="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/[0.06]">
+      <div className="max-w-7xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-[#1D1D1F] hover:opacity-80 transition-opacity"
+          className="hover:opacity-85 transition-opacity shrink-0"
         >
-          <span className="w-8 h-8 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center shadow-sm">
-            <ShieldCheck className="w-4 h-4" />
-          </span>
-          <span className="font-semibold tracking-tight text-[15px]">
-            Áurea <span className="font-normal text-[#6E6E73]">Seguros</span>
-          </span>
+          <BrandLogo />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6">
@@ -153,6 +149,8 @@ export function Navbar() {
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
+
+      <ScrollProgressBar />
 
       {mobileOpen && (
         <div className="lg:hidden bg-white border-b border-black/[0.08] px-5 py-5 space-y-3 shadow-xl">

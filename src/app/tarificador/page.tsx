@@ -3,6 +3,7 @@
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Car,
   Home,
@@ -214,9 +215,17 @@ function TarificadorContent() {
           ))}
         </div>
 
-        {/* PASO 1 */}
-        {step === 1 && (
-          <div className="apple-card bg-white p-7 sm:p-10">
+        <AnimatePresence mode="wait">
+          {/* PASO 1 */}
+          {step === 1 && (
+            <motion.div
+              key="tarificador-step-1"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="apple-card bg-white p-7 sm:p-10"
+            >
             <h2 className="text-[22px] font-semibold text-[#1D1D1F] mb-6">
               ¿Qué seguro deseas calcular?
             </h2>
@@ -248,12 +257,19 @@ function TarificadorContent() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* PASO 2 */}
         {step === 2 && (
-          <div className="apple-card bg-white p-7 sm:p-10">
+          <motion.div
+            key="tarificador-step-2"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="apple-card bg-white p-7 sm:p-10"
+          >
             <div className="flex items-center justify-between gap-4 mb-6">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-wider text-[#0071E3]">
@@ -575,12 +591,19 @@ function TarificadorContent() {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* PASO 3 */}
         {step === 3 && (
-          <div className="space-y-8">
+          <motion.div
+            key="tarificador-step-3"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-8"
+          >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <button
                 type="button"
@@ -642,7 +665,7 @@ function TarificadorContent() {
                         </span>
                         {opt.recommended && (
                           <span className="rounded-full bg-[#0071E3] text-white px-2.5 py-0.5 text-[11px] font-semibold">
-                            Recomendado Áurea
+                            Recomendado Nexo
                           </span>
                         )}
                       </div>
@@ -820,8 +843,9 @@ function TarificadorContent() {
                 </div>
               </form>
             )}
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </div>
   );

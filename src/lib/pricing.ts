@@ -214,7 +214,7 @@ export function calculateQuotes(input: PricingInput): QuoteOption[] {
           },
           {
             insurer: "Allianz",
-            planName: "Hogar Premier Áurea",
+            planName: "Hogar Premier Nexo",
             factor: 1.14,
             recommended: false,
             deductible: "Sin franquicia",

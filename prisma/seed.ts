@@ -10,7 +10,7 @@ function hashPassword(password: string): string {
 }
 
 export async function seedDatabase() {
-  console.log("Sembrando datos iniciales de Áurea Seguros...");
+  console.log("Sembrando datos iniciales de Nexo Seguros...");
 
   const clientUser = await prisma.user.upsert({
     where: { email: "carlos.mendoza@ejemplo.es" },
@@ -27,15 +27,18 @@ export async function seedDatabase() {
   });
 
   await prisma.user.upsert({
-    where: { email: "admin@aureaseguros.es" },
-    update: {},
+    where: { email: "admin@nexoseguros.es" },
+    update: {
+      passwordHash: hashPassword("Admin2026!"),
+      companyName: "Nexo Correduría y Gestoría Digital S.L.",
+    },
     create: {
-      email: "admin@aureaseguros.es",
+      email: "admin@nexoseguros.es",
       passwordHash: hashPassword("Admin2026!"),
       name: "Elena Navarro Gómez",
       dniNie: "51029384M",
       phone: "910 482 910",
-      companyName: "Áurea Correduría y Gestoría S.L.",
+      companyName: "Nexo Correduría y Gestoría Digital S.L.",
       role: "BROKER",
     },
   });
@@ -133,7 +136,7 @@ export async function seedDatabase() {
         {
           date: "2026-11-18 11:15",
           status: "RECIBIDO",
-          note: "Parte registrado online en Áurea Seguros. Documentación fotográfica verificada.",
+          note: "Parte registrado online en Nexo Seguros. Documentación fotográfica verificada.",
         },
         {
           date: "2026-11-18 16:40",

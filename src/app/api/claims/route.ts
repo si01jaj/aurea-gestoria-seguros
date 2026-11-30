@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       {
         date: nowFormatted,
         status: "RECIBIDO",
-        note: "Parte de siniestro recibido en Áurea Seguros. Asignado a tramitación preferente.",
+        note: "Parte de siniestro recibido en Nexo Seguros. Asignado a tramitación preferente.",
       },
     ];
 

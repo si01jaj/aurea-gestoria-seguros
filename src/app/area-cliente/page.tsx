@@ -174,7 +174,7 @@ export default function AreaClientePage() {
           <div className="apple-card bg-white p-6">
             <p className="text-[12px] font-semibold text-[#6E6E73] mb-1">Pólizas en cartera</p>
             <p className="text-[30px] font-semibold text-[#1D1D1F]">{policies.length}</p>
-            <p className="text-[12px] text-[#34C759] font-medium mt-1">Centralizadas en Áurea</p>
+            <p className="text-[12px] text-[#34C759] font-medium mt-1">Centralizadas en Nexo</p>
           </div>
           <div className="apple-card bg-white p-6">
             <p className="text-[12px] font-semibold text-[#6E6E73] mb-1">Prima anual conjunta</p>
@@ -348,7 +348,7 @@ export default function AreaClientePage() {
             <div className="flex items-start justify-between gap-4 pb-5 border-b border-black/[0.08]">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-wider text-[#0071E3]">
-                  Certificado de Cobertura · Áurea Seguros
+                  Certificado de Cobertura · Nexo Seguros
                 </p>
                 <h3 className="text-[22px] font-semibold text-[#1D1D1F]">
                   Póliza {selectedPolicy.policyNumber}
@@ -395,7 +395,7 @@ export default function AreaClientePage() {
                 </p>
               </div>
               <p className="text-[11px] text-[#6E6E73] pt-2">
-                Certificado emitido por Áurea Correduría y Gestoría de Seguros, S.L. (Clave DGSFP
+                Certificado emitido por Nexo Correduría y Gestoría Digital, S.L. (Clave DGSFP
                 demo J-4829) acreditando vigencia y situación al corriente de pago.
               </p>
             </div>
