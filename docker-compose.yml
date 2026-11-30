@@ -3,29 +3,29 @@ services:
     build: .
     container_name: nexo-seguros-web
     restart: unless-stopped
+    # Enlazado solo a loopback local (no abre puertos públicos en el VPS)
+    # Cambia APP_PORT en .env si 3010 ya está ocupado en tu servidor
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${APP_PORT:-3010}:3000"
     environment:
       - NODE_ENV=production
       - DATABASE_URL=file:/app/data/prod.db
       - AUTH_SECRET=${AUTH_SECRET:-cambia-esta-clave-en-produccion-hostinger-2026}
-      # Cambiar a "true" tras activar HTTPS con Certbot + Nginx
-      - COOKIE_SECURE=false
+      # Con Cloudflare Tunnel (HTTPS) debe permanecer en true
+      - COOKIE_SECURE=${COOKIE_SECURE:-true}
     volumes:
       - ./data:/app/data
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
       interval: 30s
       timeout: 5s
       retries: 3
 
-# Opción de escalado a PostgreSQL cuando aumente la cartera:
-#  postgres:
-#    image: postgres:16-alpine
-#    restart: unless-stopped
-#    environment:
-#      POSTGRES_DB: aurea_seguros
-#      POSTGRES_USER: aurea
-#      POSTGRES_PASSWORD: cambia_esta_password
-#    volumes:
-#      - ./pgdata:/var/lib/postgresql/data
+# Si tu contenedor `cloudflared` corre dentro de Docker en otra red externa:
+#    networks:
+#      - default
+#      - nombre_red_cloudflared
+#
+# networks:
+#   nombre_red_cloudflared:
+#     external: true

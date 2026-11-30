@@ -49,24 +49,30 @@ Abrir [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 5. Despliegue en VPS Hostinger (Docker + Nginx + SSL)
+## 5. Despliegue en VPS Hostinger con Cloudflare Tunnel (`cloudflared`)
 
-1. Conecta por SSH a tu VPS Ubuntu/Debian de Hostinger e instala Docker y Docker Compose:
+Sin abrir ningún puerto público en el VPS (`127.0.0.1:3010`):
+
+1. Conecta por SSH a tu VPS de Hostinger y clona el repositorio:
    ```bash
-   curl -fsSL https://get.docker.com | sh
-   ```
-2. Sube el proyecto al VPS (por `git clone` o SFTP) en `/opt/nexo-seguros`.
-3. Configura una clave segura en `.env` (o variable de entorno `AUTH_SECRET`) y arranca el contenedor:
-   ```bash
+   git clone https://github.com/si01jaj/aurea-gestoria-seguros.git /opt/nexo-seguros
    cd /opt/nexo-seguros
-   AUTH_SECRET="tu_clave_larga_aleatoria_segura" docker compose up -d --build
    ```
-   - El archivo `docker-entrypoint.sh` crea automáticamente la base de datos SQLite en `./data/prod.db` y carga los datos demo si está vacía.
-   - Verifica el estado en `http://IP_DEL_VPS:3000/api/health`.
-4. Configura Nginx como proxy inverso usando `deploy/nginx-aurea.conf` y activa SSL gratuito con Certbot:
+2. Crea el archivo `.env` en el servidor con una clave secreta segura:
    ```bash
-   sudo cp deploy/nginx-aurea.conf /etc/nginx/sites-available/aurea
-   sudo ln -s /etc/nginx/sites-available/aurea /etc/nginx/sites-enabled/
-   sudo nginx -t && sudo systemctl reload nginx
-   sudo certbot --nginx -d tudominio.es -d www.tudominio.es
+   cat << 'EOF' > .env
+   AUTH_SECRET=genera_aqui_una_clave_larga_aleatoria
+   APP_PORT=3010
+   COOKIE_SECURE=true
+   EOF
    ```
+3. Construye y arranca el contenedor:
+   ```bash
+   docker compose up -d --build
+   ```
+   - `docker-entrypoint.sh` crea automáticamente `/app/data/prod.db` y carga los datos demo si la BD está vacía.
+   - Comprueba en local dentro del VPS: `curl http://127.0.0.1:3010/api/health`
+4. En **Cloudflare Zero Trust → Networks → Tunnels → Public Hostname**, añade:
+   - **Subdomain:** `seguros` · **Domain:** `jj-apps.com` (`https://seguros.jj-apps.com`)
+   - **Service Type:** `HTTP`
+   - **URL:** `127.0.0.1:3010` *(si `cloudflared` corre en el host)* o `nexo-seguros-web:3000` *(si `cloudflared` corre en Docker conectado a la misma red)*.
