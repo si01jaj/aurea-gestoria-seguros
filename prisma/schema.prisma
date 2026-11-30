@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String            @id @default(cuid())
+  email            String            @unique
+  passwordHash     String
+  name             String
+  dniNie           String            @default("")
+  phone            String            @default("")
+  companyName      String?
+  role             String            @default("CLIENT") // "CLIENT" | "BROKER"
+  createdAt        DateTime          @default(now())
+  policies         Policy[]
+  claims           Claim[]
+  gestoriaRequests GestoriaRequest[]
+}
+
+model Quote {
+  id              String   @id @default(cuid())
+  reference       String   @unique
+  category        String   // "AUTO" | "HOGAR" | "SALUD" | "VIDA" | "PYME_RC" | "COMERCIO"
+  clientName      String
+  clientEmail     String
+  clientPhone     String
+  postalCode      String
+  detailsJson     String
+  selectedInsurer String
+  selectedPlan    String
+  annualPrice     Float
+  monthlyPrice    Float
+  status          String   @default("NUEVA") // "NUEVA" | "CONTACTADA" | "EMITIDA" | "DESCARTADA"
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Policy {
+  id               String   @id @default(cuid())
+  policyNumber     String   @unique
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category         String
+  insurer          String
+  productName      String
+  status           String   @default("ACTIVA") // "ACTIVA" | "PENDIENTE_RENOVACION" | "VENCIDA"
+  annualPremium    Float
+  paymentFrequency String   @default("ANUAL") // "ANUAL" | "SEMESTRAL" | "MENSUAL"
+  startDate        DateTime
+  renewalDate      DateTime
+  coverageSummary  String
+  assetLabel       String
+  createdAt        DateTime @default(now())
+  claims           Claim[]
+}
+
+model Claim {
+  id              String   @id @default(cuid())
+  claimNumber     String   @unique
+  policyId        String?
+  policy          Policy?  @relation(fields: [policyId], references: [id], onDelete: SetNull)
+  policyNumberRef String
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reporterName    String
+  reporterEmail   String
+  incidentDate    DateTime
+  incidentType    String
+  location        String
+  description     String
+  estimatedAmount Float?
+  status          String   @default("RECIBIDO") // "RECIBIDO" | "EN_TRAMITACION" | "PERITAJE" | "RESUELTO"
+  assignedAgent   String   @default("Elena Navarro")
+  timelineJson    String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model GestoriaRequest {
+  id          String   @id @default(cuid())
+  reference   String   @unique
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  clientName  String
+  clientEmail String
+  clientPhone String
+  serviceType String   // "TRANSFERENCIA_VEHICULO" | "REVISION_POLIZAS" | "CERTIFICADO_COBERTURA" | "BAJA_POLIZA" | "ASESORIA_PYME"
+  details     String
+  status      String   @default("PENDIENTE") // "PENDIENTE" | "EN_PROCESO" | "COMPLETADA"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactLead {
+  id               String   @id @default(cuid())
+  name             String
+  email            String
+  phone            String
+  topic            String
+  message          String
+  preferredContact String   @default("TELEFONO") // "TELEFONO" | "WHATSAPP" | "EMAIL"
+  status           String   @default("NUEVO") // "NUEVO" | "ATENDIDO"
+  createdAt        DateTime @default(now())
+}
